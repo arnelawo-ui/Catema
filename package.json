@@ -1,0 +1,23 @@
+{
+  "name": "catema-website",
+  "version": "1.0.0",
+  "description": "CATEMA - Caribbean Trade and Export Management Agency Website",
+  "type": "module",
+  "main": "index.html",
+  "scripts": {
+    "serve": "node serve.mjs",
+    "screenshot": "node screenshot.mjs",
+    "dev": "node serve.mjs"
+  },
+  "keywords": [
+    "caribbean",
+    "trade",
+    "export",
+    "catema"
+  ],
+  "author": "CATEMA",
+  "license": "ISC",
+  "devDependencies": {
+    "puppeteer": "^latest"
+  }
+}

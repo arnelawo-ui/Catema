@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CATEMA - Caribbean Trade and Export Management Agency. Excellence in Caribbean Trade Solutions.">
+    <meta name="keywords" content="Caribbean Trade, Export, Import, Trade Management, Caribbean Business">
+    <meta name="author" content="CATEMA">
+    <title>CATEMA - Caribbean Trade & Export Management Agency</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #003d7a;
+            --primary-light: #0055a8;
+            --primary-dark: #002447;
+            --secondary: #d4a574;
+            --accent: #f39c12;
+            --success: #27ae60;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --border-light: #e5e5e5;
+        }
+        
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Georgia', serif;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 61, 122, 0.2);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 61, 122, 0.35);
+        }
+        
+        .btn-primary:focus-visible {
+            outline: 2px solid var(--secondary);
+            outline-offset: 2px;
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-decoration: none;
+            display: inline-block;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary:focus-visible {
+            outline: 2px solid var(--secondary);
+            outline-offset: 2px;
+        }
+        
+        header {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            height: 60px;
+        }
+        
+        .logo img {
+            height: 100%;
+            width: auto;
+            max-width: 200px;
+        }
+        
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+            background-color: rgba(0, 61, 122, 0.08);
+        }
+        
+        nav a.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 5px;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .hero h1 {
+            font-size: clamp(32px, 8vw, 56px);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -0.02em;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            opacity: 0.95;
+            max-width: 600px;
+        }
+        
+        .section {
+            padding: 80px 20px;
+        }
+        
+        .section-title {
+            font-size: 40px;
+            margin-bottom: 50px;
+            text-align: center;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--secondary), transparent);
+            border-radius: 2px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid var(--border-light);
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0, 61, 122, 0.15);
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+        
+        form {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 61, 122, 0.1);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        footer {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 50px 20px 20px;
+        }
+        
+        footer a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        footer a:hover {
+            opacity: 0.8;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .section {
+                padding: 60px 20px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            form {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header>
+        <div class="max-w-7xl mx-auto px-4 py-5 flex justify-between items-center">
+            <div class="logo">
+                <img src="logo.png" alt="CATEMA - Caribbean Trade and Export Management Agency" title="CATEMA">
+            </div>
+            <nav id="nav-menu" class="hidden md:flex gap-8">
+                <a href="#" onclick="showPage('home')" class="nav-link active" data-page="home">Home</a>
+                <a href="#" onclick="showPage('about')" class="nav-link" data-page="about">About Us</a>
+                <a href="#" onclick="showPage('services')" class="nav-link" data-page="services">Services</a>
+                <a href="#" onclick="showPage('trade-house')" class="nav-link" data-page="trade-house">Trade House</a>
+                <a href="#" onclick="showPage('media')" class="nav-link" data-page="media">Media</a>
+                <a href="#" onclick="showPage('contact')" class="nav-link" data-page="contact">Contact</a>
+            </nav>
+            <button id="mobile-menu-btn" class="md:hidden text-2xl" onclick="toggleMobileMenu()">☰</button>
+        </div>
+        <!-- Mobile Menu -->
+        <nav id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="flex flex-col">
+                <a href="#" onclick="showPage('home')" class="nav-link block px-4 py-3" data-page="home">Home</a>
+                <a href="#" onclick="showPage('about')" class="nav-link block px-4 py-3" data-page="about">About Us</a>
+                <a href="#" onclick="showPage('services')" class="nav-link block px-4 py-3" data-page="services">Services</a>
+                <a href="#" onclick="showPage('trade-house')" class="nav-link block px-4 py-3" data-page="trade-house">Trade House</a>
+                <a href="#" onclick="showPage('media')" class="nav-link block px-4 py-3" data-page="media">Media</a>
+                <a href="#" onclick="showPage('contact')" class="nav-link block px-4 py-3" data-page="contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <div class="hero">
+            <div class="max-w-7xl mx-auto relative z-10">
+                <h1>Excellence in Caribbean Trade</h1>
+                <p>CATEMA - Your Partner in Global Caribbean Commerce. Connecting businesses, expertise, and opportunities across the Caribbean and beyond.</p>
+                <div class="flex gap-4 flex-wrap">
+                    <button class="btn-primary" onclick="showPage('services')">Explore Services</button>
+                    <button class="btn-secondary" onclick="showPage('about')">Learn More</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="section max-w-7xl mx-auto">
+            <h2 class="section-title">Why Choose CATEMA</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card">
+                    <div class="service-icon">🌍</div>
+                    <h3>Global Reach</h3>
+                    <p>Connecting Caribbean businesses with international markets and trade opportunities. Our network spans continents, enabling seamless trade connections.</p>
+                </div>
+                <div class="card">
+                    <div class="service-icon">🤝</div>
+                    <h3>Expert Guidance</h3>
+                    <p>Decades of experience in trade management, export logistics, and international compliance. Our experts ensure your success at every step.</p>
+                </div>
+                <div class="card">
+                    <div class="service-icon">📈</div>
+                    <h3>Growth Focus</h3>
+                    <p>Strategic solutions designed to accelerate your business growth. We turn trade challenges into opportunities for expansion.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section max-w-7xl mx-auto bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg">
+            <h2 class="section-title" style="margin-top: -40px; margin-bottom: 40px;">Featured Services</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card bg-white/80">
+                    <h3 style="color: var(--primary);">Export Management</h3>
+                    <p>Streamline your export processes with our comprehensive management solutions. From documentation to logistics, we handle the complexity.</p>
+                    <button class="btn-primary mt-4" onclick="showPage('services')">Learn More →</button>
+                </div>
+                <div class="card bg-white/80">
+                    <h3 style="color: var(--primary);">Trade Compliance</h3>
+                    <p>Navigate complex trade regulations with confidence. Our compliance experts ensure your business meets all international standards.</p>
+                    <button class="btn-primary mt-4" onclick="showPage('services')">Learn More →</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT US PAGE -->
+    <div id="about" class="page">
+        <div class="hero" style="padding: 60px 20px;">
+            <div class="max-w-7xl mx-auto">
+                <h1>About CATEMA</h1>
+                <p>Building Excellence in Caribbean Trade Since [Year]. Our mission is to empower Caribbean businesses in the global marketplace.</p>
+            </div>
+        </div>
+
+        <section class="section max-w-7xl mx-auto">
+            <h2 class="section-title">Our Mission & Vision</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h3 style="color: var(--primary); font-size: 24px; margin-bottom: 15px;">Our Mission</h3>
+                    <p style="line-height: 1.8; color: var(--text-light);">To facilitate and promote international trade for Caribbean businesses by providing expert guidance, strategic solutions, and global connections that drive sustainable economic growth and regional development.</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--primary); font-size: 24px; margin-bottom: 15px;">Our Vision</h3>
+                    <p style="line-height: 1.8; color: var(--text-light);">To be the leading Caribbean trade organization recognized globally for excellence, innovation, and our commitment to advancing commerce and prosperity across the Caribbean region.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section max-w-7xl mx-auto">
+            <h2 class="section-title">Our Values</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="card">
+                    <h3 style="text-align: center;">Excellence</h3>
+                    <p style="text-align: center;">Commitment to the highest standards in all we do</p>
+                </div>
+                <div class="card">
+                    <h3 style="text-align: center;">Integrity</h3>
+                    <p style="text-align: center;">Transparent and ethical business practices</p>
+                </div>
+                <div class="card">
+                    <h3 style="text-align: center;">Collaboration</h3>
+                    <p style="text-align: center;">Partnerships that create mutual success</p>
+                </div>
+                <div class="card">
+                    <h3 style="text-align: center;">Innovation</h3>
+                    <p style="text-align: center;">Forward-thinking solutions for modern trade</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section max-w-7xl mx-auto">
+            <h2 class="section-title">Leadership Team</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card text-center">
+                    <div style="width: 120px; height: 120px; background: linear-gradient(135deg, #003d7a, #0055a8); border-radius: 50%; margin: 0 auto 20px;"></div>
+                    <h3>Leadership Position</h3>
+                    <p style="font-size: 14px; color: var(--secondary);">Chief Executive Officer</p>
+                    <p style="color: var(--text-light); font-size: 14px;">Contact CATEMA for leadership details</p>
+                </div>
+                <div class="card text-center">
+                    <div style="width: 120px; height: 120px; background: linear-gradient(135deg, #003d7a, #0055a8); border-radius: 50%; margin: 0 auto 20px;"></div>
+                    <h3>Leadership Position</h3>
+                    <p style="font-size: 14px; color: var(--secondary);">Director of Trade Services</p>
+                    <p style="color: var(--text-light); font-size: 14px;">Contact CATEMA for leadership details</p>
+                </div>
+                <div class="card text-center">
+                    <div style="width: 120px; height: 120px; background: linear-gradient(135deg, #003d7a, #0055a8); border-radius: 50%; margin: 0 auto 20px;"></div>
+                    <h3>Leadership Position</h3>
+                    <p style="font-size: 14px; color: var(--secondary);">Head of Operations</p>
+                    <p style="color: var(--text-light); font-size: 14px;">Contact CATEMA for leadership details</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services" class="page">
+        <div class="hero" style="padding: 60px 20px;">
+            <div class="max-w-7xl mx-auto">
+                <h1>Our Services</h1>
+                <p>Comprehensive trade solutions designed to accelerate your business growth in the global marketplace.</p>
+            </div>
+        </div>
+
+        <section class="section max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="card">
+                    <div class="service-icon">📦</div>
+                    <h3>Export Management & Logistics</h3>
+                    <p>Complete export solutions including documentation, compliance, carrier selection, and shipment tracking. We simplify the complex export process to ensure your products reach global markets efficiently.</p>
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-light);">
+                        <button class="btn-primary btn-sm" style="padding: 8px 16px; font-size: 14px;">Download Service Brochure</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="service-icon">📋</div>
+                    <h3>Trade Compliance & Regulations</h3>
+                    <p>Navigate international trade regulations, tariffs, and compliance requirements with confidence. Our experts ensure your business meets all standards for smooth cross-border transactions.</p>
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-light);">
+                        <button class="btn-primary btn-sm" style="padding: 8px 16px; font-size: 14px;">View Guidelines</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="service-icon">🤝</div>
+                    <h3>Market Access & Business Development</h3>
+                    <p>Unlock new markets and business opportunities through our extensive network and market intelligence. Strategic partnerships to expand your global reach and revenue streams.</p>
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-light);">
+                        <button class="btn-primary btn-sm" style="padding: 8px 16px; font-size: 14px;">Schedule Consultation</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="service-icon">📊</div>
+                    <h3>Trade Training & Capacity Building</h3>
+                    <p>Comprehensive training programs for your team on export procedures, international standards, and best practices. Build internal expertise for long-term success in global trade.</p>
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-light);">
+                        <button class="btn-primary btn-sm" style="padding: 8px 16px; font-size: 14px;">View Training Programs</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="service-icon">💼</div>
+                    <h3>Supply Chain Optimization</h3>
+                    <p>Streamline your supply chain from production to delivery. Reduce costs, improve efficiency, and enhance reliability through strategic optimization.</p>
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-light);">
+                        <button class="btn-primary btn-sm" style="padding: 8px 16px; font-size: 14px;">Learn More</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="service-icon">🌐</div>
+                    <h3>Digital Trade Solutions</h3>
+                    <p>Modern digital tools and platforms for seamless international transactions. E-commerce integration, payment processing, and digital documentation for 21st-century trade.</p>
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-light);">
+                        <button class="btn-primary btn-sm" style="padding: 8px 16px; font-size: 14px;">Explore Platform</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section max-w-7xl mx-auto bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg">
+            <h2 class="section-title" style="margin-top: -40px;">Get Started With Our Services</h2>
+            <div class="text-center">
+                <p style="margin-bottom: 30px; color: var(--text-light); max-width: 600px; margin-left: auto; margin-right: auto;">Ready to expand your business into global markets? Contact our team to discuss which services are right for your organization.</p>
+                <button class="btn-primary" onclick="showPage('contact')">Request Consultation</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- CARIBBEAN TRADE HOUSE PAGE -->
+    <div id="trade-house" class="page">
+        <div class="hero" style="padding: 60px 20px;">
+            <div class="max-w-7xl mx-auto">
+                <h1>Caribbean Trade House</h1>
+                <p>A strategic hub connecting Caribbean businesses with international markets, resources, and partnerships.</p>
+            </div>
+        </div>
+
+        <section class="section max-w-7xl mx-auto">
+            <h2 class="section-title">What is the Caribbean Trade House?</h2>
+            <div class="card" style="max-width: 900px; margin: 0 auto;">
+                <p style="line-height: 1.8; margin-bottom: 20px;">The Caribbean Trade House is CATEMA's flagship initiative designed to create a unified platform for Caribbean commerce. It serves as a physical and digital nexus where businesses, government agencies, financial institutions, and trade organizations collaborate to strengthen Caribbean trade competitiveness.</p>
+                <p style="line-height: 1.8;">Through the Trade House, members gain access to shared resources, market intelligence, networking opportunities, and support services that individually would be difficult and expensive to obtain.</p>
+            </div>
+        </section>
+
+        <section class="section max-w-7xl mx-auto">
+            <h2 class="section-title">Trade House Services & Facilities</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card">
+                    <h3>Shared Office Spaces</h3>
+                    <p>Professional meeting rooms, collaboration spaces, and dedicated work areas available to members for conducting international business meetings.</p>
+                </div>
+                <div class="card">
+                    <h3>Resource Library</h3>
+                    <p>Access to trade documentation, market research, tariff information, and compliance resources for all Caribbean markets and major trading partners.</p>
+                </div>
+                <div class="card">
+                    <h3>Networking Events</h3>
+                    <p>Regular trade forums, business matchmaking events, and industry conferences connecting buyers, sellers, service providers, and investors.</p>
+                </div>
+                <div class="card">
+                    <h3>Advisory Services</h3>
+                    <p>Expert consultation on market entry, product adaptation, certification, and business development with experienced trade professionals.</p>
+                </div>
+                <div class="card">
+                    <h3>Digital Platform</h3>
+                    <p>Online portal for buyer-seller connections, trade leads, market information, and virtual trade show participation.</p>
+                </div>
+                <div class="card">
+                    <h3>Training & Workshops</h3>
+                    <p>Regular capacity-building sessions on export procedures, digital trade, sustainability standards, and business management.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section max-w-7xl mx-auto">
+            <h2 class="section-title">Membership Benefits</h2>
+            <div class="max-w-900px mx-auto">
+                <div style="background: linear-gradient(135deg, rgba(0,61,122,0.05), rgba(212,165,116,0.05)); padding: 40px; border-radius: 8px;">
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 15px 0; border-bottom: 1px solid var(--border-light); display: flex; gap: 15px;">
+                            <span style="color: var(--primary); font-size: 20px;">✓</span>
+                            <span>Priority access to trade opportunities and market leads</span>
+                        </li>
+                        <li style="padding: 15px 0; border-bottom: 1px solid var(--border-light); display: flex; gap: 15px;">
+                            <span style="color: var(--primary); font-size: 20px;">✓</span>
+                            <span>Discounted consulting and training services</span>
+                        </li>
+                        <li style="padding: 15px 0; border-bottom: 1px solid var(--border-light); display: flex; gap: 15px;">
+                            <span style="color: var(--primary); font-size: 20px;">✓</span>
+                            <span>Participation in exclusive networking events</span>
+                        </li>
+                        <li style="padding: 15px 0; border-bottom: 1px solid var(--border-light); display: flex; gap: 15px;">
+                            <span style="color: var(--primary); font-size: 20px;">✓</span>
+                            <span>Access to shared resources and facilities</span>
+                        </li>
+                        <li style="padding: 15px 0; border-bottom: 1px solid var(--border-light); display: flex; gap: 15px;">
+                            <span style="color: var(--primary); font-size: 20px;">✓</span>
+                            <span>Business profile visibility on digital platform</span>
+                        </li>
+                        <li style="padding: 15px 0; display: flex; gap: 15px;">
+                            <span style="color: var(--primary); font-size: 20px;">✓</span>
+                            <span>Representation in regional and international trade initiatives</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section max-w-7xl mx-auto bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg">
+            <h2 class="section-title" style="margin-top: -40px;">Join the Caribbean Trade House</h2>
+            <div class="text-center">
+                <p style="margin-bottom: 30px; color: var(--text-light);">Become part of the Caribbean's leading trade community. Connect, collaborate, and grow with CATEMA.</p>
+                <button class="btn-primary" onclick="showPage('contact')">Apply for Membership</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- MEDIA PAGE -->
+    <div id="media" class="page">
+        <div class="hero" style="padding: 60px 20px;">
+            <div class="max-w-7xl mx-auto">
+                <h1>Media & Resources</h1>
+                <p>News, publications, and resources to keep you informed about Caribbean trade developments.</p>
+            </div>
+        </div>
+
+        <section class="section max-w-7xl mx-auto">
+            <h2 class="section-title">Latest News & Updates</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <article class="card">
+                    <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #003d7a, #0055a8); border-radius: 6px; margin-bottom: 20px;"></div>
+                    <p style="font-size: 12px; color: var(--secondary); margin-bottom: 8px;">May 1, 2026</p>
+                    <h3>CATEMA Launches New Digital Trade Platform</h3>
+                    <p style="color: var(--text-light); margin-bottom: 15px;">Revolutionary platform streamlines export processes and connects Caribbean businesses with global buyers.</p>
+                    <a href="#" style="color: var(--primary); text-decoration: none; font-weight: 500;">Read More →</a>
+                </article>
+
+                <article class="card">
+                    <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #d4a574, #f39c12); border-radius: 6px; margin-bottom: 20px;"></div>
+                    <p style="font-size: 12px; color: var(--secondary); margin-bottom: 8px;">April 25, 2026</p>
+                    <h3>Caribbean Trade Conference 2026 - Registration Open</h3>
+                    <p style="color: var(--text-light); margin-bottom: 15px;">Join regional trade leaders for strategic insights and networking opportunities. Special early-bird rates available.</p>
+                    <a href="#" style="color: var(--primary); text-decoration: none; font-weight: 500;">Learn More →</a>
+                </article>
+
+                <article class="card">
+                    <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #27ae60, #2ecc71); border-radius: 6px; margin-bottom: 20px;"></div>
+                    <p style="font-size: 12px; color: var(--secondary); margin-bottom: 8px;">April 20, 2026</p>
+                    <h3>Trade Policy Updates for 2026</h3>
+                    <p style="color: var(--text-light); margin-bottom: 15px;">Important regulatory changes affecting Caribbean exporters. Key implications and compliance requirements.</p>
+                    <a href="#" style="color: var(--primary); text-decoration: none; font-weight: 500;">View Update →</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="section max-w-7xl mx-auto">
+            <h2 class="section-title">Downloads & Resources</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="card">
+                    <h3 style="display: flex; gap: 10px; align-items: center;">
+                        <span style="font-size: 24px;">📄</span>
+                        CATEMA Services Brochure 2026
+                    </h3>
+                    <p style="color: var(--text-light); margin: 15px 0;">Complete overview of CATEMA services, membership benefits, and how we can support your business.</p>
+                    <button class="btn-primary" style="padding: 10px 20px; font-size: 14px;">Download PDF</button>
+                </div>
+
+                <div class="card">
+                    <h3 style="display: flex; gap: 10px; align-items: center;">
+                        <span style="font-size: 24px;">📊</span>
+                        Caribbean Trade Statistics 2025
+                    </h3>
+                    <p style="color: var(--text-light); margin: 15px 0;">Comprehensive market data and trade trends for Caribbean nations and major trading partners.</p>
+                    <button class="btn-primary" style="padding: 10px 20px; font-size: 14px;">Download PDF</button>
+                </div>
+
+                <div class="card">
+                    <h3 style="display: flex; gap: 10px; align-items: center;">
+                        <span style="font-size: 24px;">📋</span>
+                        Export Compliance Checklist
+                    </h3>
+                    <p style="color: var(--text-light); margin: 15px 0;">Essential checklist for exporters to ensure compliance with international regulations and standards.</p>
+                    <button class="btn-primary" style="padding: 10px 20px; font-size: 14px;">Download PDF</button>
+                </div>
+
+                <div class="card">
+                    <h3 style="display: flex; gap: 10px; align-items: center;">
+                        <span style="font-size: 24px;">🎓</span>
+                        Trade Training Resources
+                    </h3>
+                    <p style="color: var(--text-light); margin: 15px 0;">Learning materials and guides for capacity building in international trade practices.</p>
+                    <button class="btn-primary" style="padding: 10px 20px; font-size: 14px;">Download PDF</button>
+                </div>
+
+                <div class="card">
+                    <h3 style="display: flex; gap: 10px; align-items: center;">
+                        <span style="font-size: 24px;">🌍</span>
+                        Market Access Guide
+                    </h3>
+                    <p style="color: var(--text-light); margin: 15px 0;">Strategic guide to accessing new markets and identifying trade opportunities globally.</p>
+                    <button class="btn-primary" style="padding: 10px 20px; font-size: 14px;">Download PDF</button>
+                </div>
+
+                <div class="card">
+                    <h3 style="display: flex; gap: 10px; align-items: center;">
+                        <span style="font-size: 24px;">📰</span>
+                        Monthly Trade Newsletter
+                    </h3>
+                    <p style="color: var(--text-light); margin: 15px 0;">Subscribe to our monthly newsletter for trade updates, market insights, and industry news.</p>
+                    <button class="btn-primary" style="padding: 10px 20px; font-size: 14px;">Subscribe Now</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <div class="hero" style="padding: 60px 20px;">
+            <div class="max-w-7xl mx-auto">
+                <h1>Get In Touch</h1>
+                <p>Have questions? Ready to grow your business? Contact CATEMA today.</p>
+            </div>
+        </div>
+
+        <section class="section max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="card text-center">
+                    <div style="font-size: 40px; margin-bottom: 15px;">📍</div>
+                    <h3>Address</h3>
+                    <p style="color: var(--text-light);">Caribbean Trade House<br>Port of Spain<br>Trinidad and Tobago</p>
+                </div>
+                <div class="card text-center">
+                    <div style="font-size: 40px; margin-bottom: 15px;">📞</div>
+                    <h3>Phone</h3>
+                    <p style="color: var(--text-light);">+1 (868) 625-TRADE<br>(625-8723)<br>Available Monday-Friday</p>
+                </div>
+                <div class="card text-center">
+                    <div style="font-size: 40px; margin-bottom: 15px;">✉️</div>
+                    <h3>Email</h3>
+                    <p style="color: var(--text-light);"><a href="mailto:info@catema.org" style="color: var(--primary); text-decoration: none;">info@catema.org</a><br><a href="mailto:services@catema.org" style="color: var(--primary); text-decoration: none;">services@catema.org</a></p>
+                </div>
+            </div>
+
+            <h2 class="section-title">Send us a Message</h2>
+            <form onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+
+                <div class="form-group">
+                    <label for="company">Company Name</label>
+                    <input type="text" id="company" name="company">
+                </div>
+
+                <div class="form-group">
+                    <label for="inquiry-type">Type of Inquiry *</label>
+                    <select id="inquiry-type" name="inquiry-type" required>
+                        <option value="">Select an option</option>
+                        <option value="services">Services Inquiry</option>
+                        <option value="membership">Membership Information</option>
+                        <option value="trade-house">Trade House Details</option>
+                        <option value="training">Training Programs</option>
+                        <option value="partnership">Partnership Opportunity</option>
+                        <option value="general">General Inquiry</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required placeholder="Please provide details about your inquiry..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 8px; font-weight: 400;">
+                        <input type="checkbox" name="privacy" required style="width: auto; padding: 0;">
+                        I agree to CATEMA's privacy policy and terms of service
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 15px;">Send Inquiry</button>
+            </form>
+
+            <div id="form-message" style="margin-top: 20px; display: none; padding: 15px; border-radius: 6px; text-align: center;"></div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="max-w-7xl mx-auto px-4">
+            <div style="margin-bottom: 30px; padding-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <img src="logo.png" alt="CATEMA" style="height: 50px; width: auto; filter: brightness(1.2);">
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 style="color: white; margin-bottom: 15px; font-weight: 600;">About CATEMA</h4>
+                    <p style="font-size: 14px; line-height: 1.6;">Leading Caribbean trade organization dedicated to connecting businesses with global opportunities.</p>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 15px; font-weight: 600;">Quick Links</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 8px;"><a href="#" onclick="showPage('services')">Services</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" onclick="showPage('about')">About Us</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" onclick="showPage('trade-house')">Trade House</a></li>
+                        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 15px; font-weight: 600;">Resources</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 8px;"><a href="#" onclick="showPage('media')">Media Center</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#">Privacy Policy</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 15px; font-weight: 600;">Follow Us</h4>
+                    <div style="display: flex; gap: 12px;">
+                        <a href="#" style="display: inline-block; width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">f</a>
+                        <a href="#" style="display: inline-block; width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">🐦</a>
+                        <a href="#" style="display: inline-block; width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">📷</a>
+                        <a href="#" style="display: inline-block; width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">in</a>
+                    </div>
+                </div>
+            </div>
+
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; text-align: center; font-size: 14px;">
+                <p>&copy; 2026 CATEMA - Caribbean Trade and Export Management Agency. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            const page = document.getElementById(pageName);
+            if (page) {
+                page.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+
+            // Update nav
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.dataset.page === pageName) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu && mobileMenu.classList.contains('block')) {
+                mobileMenu.classList.add('hidden');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                company: document.getElementById('company').value,
+                inquiryType: document.getElementById('inquiry-type').value,
+                message: document.getElementById('message').value,
+            };
+
+            // Show success message
+            const formMessage = document.getElementById('form-message');
+            formMessage.style.display = 'block';
+            formMessage.style.backgroundColor = '#d4edda';
+            formMessage.style.color = '#155724';
+            formMessage.innerHTML = '<strong>Thank you!</strong> Your inquiry has been received. We will contact you within 24 hours.';
+
+            // Reset form
+            event.target.reset();
+
+            // Log form data (in real application, this would be sent to a server)
+            console.log('Form Submission:', formData);
+
+            // Hide message after 6 seconds
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+            }, 6000);
+        }
+
+        // Prevent default link behavior for navigation
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.onclick) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
